@@ -1,79 +1,185 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rhodium World – Deterministische Datenintegrität &amp; Lastreduktion</title>
-  <meta name="description" content="Rhodium World: Bit-identische SHA-256-Datenintegrität (P = 0) und messbare Reduktion von Rechen- und Energielasten ohne Drittanbieter-Abhängigkeit.">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhodium World – Lokales Durchfluss-Werkzeug</title>
+  <style>
+    :root { --bg:#0f1318; --card:#181e26; --text:#eef2f6; --muted:#a6b1be; --line:#2a3441; --ok:#1f8a4c; --warn:#b83227; --accent:#3b7ddd; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:16px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; }
+    h1 { margin:0 0 6px 0; font-size:1.45rem; }
+    h2 { margin:0 0 10px 0; font-size:1.08rem; }
+    .sub, .small { color:var(--muted); font-size:0.9rem; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+    input, textarea { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:#10151b; color:var(--text); font-size:1rem; }
+    textarea { min-height:64px; resize:vertical; }
+    button { border:0; border-radius:10px; padding:12px 16px; font-size:1rem; font-weight:600; cursor:pointer; color:#fff; background:var(--accent); }
+    .btn-ok { background:var(--ok); flex:1 1 180px; min-height:52px; }
+    .btn-warn { background:var(--warn); flex:1 1 180px; min-height:52px; }
+    .btn-sec { background:#2b3544; }
+    .ab-box { background:#12171e; border:1px solid var(--line); border-radius:8px; padding:12px; margin-top:10px; font-size:0.9rem; }
+    .entry { border-top:1px solid var(--line); padding:8px 0; font-size:0.88rem; }
+    .entry:first-child { border-top:0; }
+    .hash { font-family:monospace; font-size:0.76rem; color:var(--muted); word-break:break-all; }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <div class="brand-title">Rhodium World</div>
-        <span class="brand-sub">Made in Germany</span>
+  <div class="wrap">
+    <div class="card">
+      <h1>Rhodium World</h1>
+      <p class="sub">Fester Ablauf mit Sprachausgabe &amp; Vorlesen – reine Mathematik, kein Auslesen, kein Zugriff auf andere.</p>
+      <div class="row">
+        <button class="btn-sec" type="button" onclick="vorlesen()">Vorlesen</button>
+        <button class="btn-sec" type="button" onclick="vorlesenStop()">Stopp</button>
+        <button class="btn-sec" type="button" onclick="spracheBefehl()">Sprachbefehl (OK / Notfall)</button>
       </div>
-      <nav>
-        <a href="index.html" class="active">Start</a>
-        <a href="einstieg.html">Direkt-Einstieg</a>
-        <a href="mitmachen.html">Mitmachen</a>
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-      </nav>
-    </header>
+      <div id="sprachStatus" class="small" style="margin-top:8px;"></div>
+    </div>
 
-    <main>
-      <h1>Deterministische Datenintegrität und messbare Reduktion von System- und Energielasten</h1>
-      <p class="lead">
-        Rhodium World verbindet lückenlose Verifikation von Datenströmen (Standard P = 0) mit einer spürbaren Entlastung
-        von Rechen-, Speicher- und Energiekapazitäten – offen zugänglich für jeden Teil dieser Welt.
-      </p>
-
-      <div class="cta-box">
-        <h3>Sofort starten – ohne Registrierung und ohne Wartezeit</h3>
-        <p>
-          Prüfen Sie die bit-identische Verifikation direkt im Selbstlauf oder schließen Sie sich als gleichberechtigter
-          Partner dem Netzwerk an.
-        </p>
-        <div class="btn-row">
-          <a class="btn" href="einstieg.html">Direkt einsteigen &amp; testen</a>
-          <a class="btn btn-outline" href="mitmachen.html">Als Teil des Ganzen mitmachen</a>
-        </div>
+    <div class="card">
+      <h2>1. Eigener Stammbaum im Durchfluss (nur lokal für deine Kennung)</h2>
+      <input id="kennung" type="text" placeholder="Eigene Kennung / Nummer (z. B. ID-01)" />
+      <div class="row">
+        <input id="kontaktTel" type="tel" placeholder="Eigene feste Kontaktnummer für Anruf (z. B. +49...)" style="flex:1 1 220px;" />
+        <button class="btn-sec" type="button" onclick="speichereMeta()">Übernehmen</button>
       </div>
+      <div id="aktivInfo" class="small" style="margin-top:8px;"></div>
+    </div>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Bit-identische Prüfung (P = 0)</h3>
-          <p>Nachvollziehbare Integritätssicherung über kryptografische SHA-256-Prüfmanifeste ohne Abweichungen.</p>
-        </div>
-        <div class="card">
-          <h3>Energie- &amp; Lastreduktion</h3>
-          <p>Messbare Entlastung bestehender Infrastrukturen zur Senkung von Energieverbrauch und Betriebskosten.</p>
-        </div>
-        <div class="card">
-          <h3>Null Drittanbieter-Abhängigkeit</h3>
-          <p>Eigenständige Architektur ohne externe Cloud-Dienste, Tracker oder versteckte Zusatzlizenzen.</p>
-        </div>
+    <div class="card">
+      <h2>2. Ablauf-Aktion</h2>
+      <textarea id="notiz" placeholder="Optionaler kurzer Vermerk..."></textarea>
+      <div class="row">
+        <button class="btn-ok" type="button" onclick="erfasse('ALLES OK')">Alles OK</button>
+        <button class="btn-warn" type="button" onclick="erfasse('NOTFALL / HILFE')">Notfall / Hilfe</button>
       </div>
+    </div>
 
-      <h2>Grundsätze von Rhodium World</h2>
-      <ul>
-        <li><strong>Datenschutz durch Design:</strong> Kein Eingriff in Produktivsysteme und kein Auslesen vertraulicher Daten.</li>
-        <li><strong>Freier Zugang:</strong> Öffentliche Prüf-Manifeste und Selbsttests stehen unmittelbar und kostenfrei bereit.</li>
-        <li><strong>Gleichberechtigte Partnerschaft:</strong> Faire 70/30-Aufteilung ohne Vertragsbindung oder Exklusivitätszwang.</li>
-      </ul>
-    </main>
-
-    <footer>
-      <div>&copy; Rhodium World</div>
-      <div>
-        <a href="einstieg.html">Direkt-Einstieg</a>
-        <a href="mitmachen.html">Mitmachen</a>
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
+    <div class="card">
+      <h2>3. Erklärung A &amp; B (mathematisch &amp; sachlich)</h2>
+      <div class="ab-box">
+        <strong>A – Was mathematisch passiert:</strong> Jeder Eintrag bündelt Kennung, Zustand, Vermerk, Zeitstempel und den vorherigen Hash und berechnet daraus lokal per SHA-256 einen 256-Bit-Prüfwert. Gleiche Eingabe und Kette ergeben deterministisch denselben Hash; jede Änderung ändert den Prüfcode sofort.
       </div>
-    </footer>
+      <div class="ab-box">
+        <strong>B – Was nicht passiert (Grenzen):</strong> Keine „denkende“ KI, kein Auslesen des Geräts oder Telefonbuchs und kein Zugriff zwischen Nutzern. Ersetzt keinen Notruf (112/110) und garantiert keine Verbindung bei Netz- oder Stromausfall.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Eigener lokaler Verlauf</h2>
+      <div id="verlauf" class="small">Noch keine Einträge.</div>
+      <div class="row">
+        <button class="btn-sec" type="button" onclick="loescheVerlauf()">Verlauf löschen</button>
+      </div>
+    </div>
   </div>
+
+  <script>
+    const PREFIX = "rw_flow_";
+    const META = "rw_active_id";
+
+    function getId() {
+      const v = document.getElementById("kennung").value.trim();
+      return v || localStorage.getItem(META) || "LOKAL-01";
+    }
+    function keyFor(id) { return PREFIX + encodeURIComponent(id); }
+
+    function speichereMeta() {
+      const id = getId();
+      const tel = document.getElementById("kontaktTel").value.trim();
+      localStorage.setItem(META, id);
+      if (tel) localStorage.setItem("rw_tel_" + encodeURIComponent(id), tel);
+      syncUI();
+    }
+
+    function syncUI() {
+      const id = getId();
+      document.getElementById("kennung").value = id;
+      const savedTel = localStorage.getItem("rw_tel_" + encodeURIComponent(id)) || "";
+      if (savedTel && !document.getElementById("kontaktTel").value) {
+        document.getElementById("kontaktTel").value = savedTel;
+      }
+      document.getElementById("aktivInfo").textContent = "Aktive Kennung: " + id;
+      render();
+    }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function erfasse(typ) {
+      const id = getId();
+      localStorage.setItem(META, id);
+      const zeit = new Date().toISOString();
+      const notiz = document.getElementById("notiz").value.trim();
+      const list = JSON.parse(localStorage.getItem(keyFor(id)) || "[]");
+      const prev = list.length ? list[0].hash : "GENESIS";
+      const hash = await sha256(JSON.stringify({ id, typ, zeit, notiz, prev }));
+      list.unshift({ typ, zeit, notiz, hash });
+      localStorage.setItem(keyFor(id), JSON.stringify(list));
+      document.getElementById("notiz").value = "";
+      render();
+      if (typ === "NOTFALL / HILFE") {
+        const tel = (document.getElementById("kontaktTel").value || "").trim();
+        if (tel) window.location.href = "tel:" + encodeURIComponent(tel);
+      }
+    }
+
+    function render() {
+      const id = getId();
+      const list = JSON.parse(localStorage.getItem(keyFor(id)) || "[]");
+      const el = document.getElementById("verlauf");
+      if (!list.length) { el.textContent = "Noch keine Einträge für „" + id + "“."; return; }
+      el.innerHTML = list.map(e => `
+        <div class="entry">
+          <strong>${e.typ}</strong> · ${new Date(e.zeit).toLocaleString("de-DE")}
+          ${e.notiz ? `<div>${e.notiz.replace(/</g, "&lt;")}</div>` : ""}
+          <div class="hash">SHA-256: ${e.hash}</div>
+        </div>
+      `).join("");
+    }
+
+    function loescheVerlauf() {
+      localStorage.removeItem(keyFor(getId()));
+      render();
+    }
+
+    function vorlesen() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(
+        "Rhodium World. Fester Ablauf auf Basis reiner Mathematik: SHA-256-Prüfsumme, lokaler Verlauf unter eigener Kennung, kein Auslesen. A: Mathematischer Nachweis. B: Keine KI-Spekulation und kein Ersatz für den Notruf 112."
+      );
+      u.lang = "de-DE";
+      window.speechSynthesis.speak(u);
+    }
+
+    function vorlesenStop() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function spracheBefehl() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const st = document.getElementById("sprachStatus");
+      if (!SR) { st.textContent = "Spracherkennung wird in diesem Browser nicht unterstützt."; return; }
+      const rec = new SR();
+      rec.lang = "de-DE";
+      st.textContent = "Hört zu … Sage „Alles OK“ oder „Notfall“.";
+      rec.onresult = (ev) => {
+        const heard = (ev.results[0][0].transcript || "").toLowerCase();
+        st.textContent = "Erkannt: " + heard;
+        if (heard.includes("notfall") || heard.includes("hilfe")) erfasse("NOTFALL / HILFE");
+        else if (heard.includes("ok")) erfasse("ALLES OK");
+      };
+      rec.onerror = () => { st.textContent = "Spracheingabe beendet oder nicht freigegeben."; };
+      rec.start();
+    }
+
+    syncUI();
+  </script>
 </body>
 </html>
