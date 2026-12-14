@@ -4,76 +4,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rhodium World — Live SHA-256 Verifikation (P = 0)</title>
-<style>:root{--bg:#060911;--surf:#0d1322;--elev:#131c31;--b:rgba(148,163,184,.15);--gold:#d4af37;--em:#10b981;--t:#f8fafc;--s:#cbd5e1;--m:#94a3b8;--mono:ui-monospace,Consolas,monospace}
+<style>:root{--bg:#050608;--panel:#0b0d12;--card:#11141c;--line:#1f2430;--platinum:#e2e8f0;--accent:#38bdf8;--ok:#22c55e;--err:#ef4444;--muted:#94a3b8;--mono:Consolas,'Cascadia Code',monospace}
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% -10%,#16223d 0%,var(--bg) 65%);color:var(--t);margin:0;line-height:1.65}
-.top{max-width:960px;margin:0 auto;padding:1.5rem 1.5rem .5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.04em;color:var(--t);text-decoration:none}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-.nav{display:flex;gap:1.5rem;font-size:.92rem}
-.nav a{color:var(--s);text-decoration:none}
-.nav a:hover,.nav a.act{color:var(--gold)}
-.wrap{max-width:960px;margin:1.25rem auto 3rem;padding:0 1.5rem}
-.panel{background:linear-gradient(180deg,var(--surf) 0%,#0a0f1c 100%);border:1px solid var(--b);border-top:3px solid var(--gold);border-radius:18px;padding:2.5rem;box-shadow:0 30px 60px -15px rgba(0,0,0,.75)}
-.pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.45);color:var(--gold);padding:.3rem .85rem;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.1rem}
-.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 8px var(--em)}
-h1{font-size:2.3rem;margin:0 0 .85rem;line-height:1.18}
-.lead{font-size:1.08rem;color:var(--s);max-width:720px;margin:0 0 1.75rem}
-.quote{border-left:3px solid var(--gold);background:rgba(212,175,55,.05);padding:1rem 1.4rem;border-radius:0 10px 10px 0;margin:1.75rem 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.75rem 0}
-.card{background:var(--elev);border:1px solid var(--b);border-radius:12px;padding:1.25rem}
-.val{font-family:var(--mono);font-size:1.35rem;font-weight:700;color:var(--gold)}
-.lbl{font-size:.85rem;color:var(--m)}
-.card h3{margin:0 0 .5rem;font-size:1.05rem}
-.card p{margin:0;font-size:.92rem;color:var(--m)}
-.row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
-.btn{background:var(--em);color:#03150e;font-weight:700;text-decoration:none;padding:.9rem 1.6rem;border-radius:10px}
-.btn2{background:var(--elev);color:var(--t);font-weight:600;text-decoration:none;padding:.9rem 1.5rem;border-radius:10px;border:1px solid var(--b)}
-.btn2:hover{border-color:var(--gold);color:var(--gold)}
-.foot{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--b);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.88rem;color:var(--m)}
-.foot a{color:#7dd3fc;text-decoration:none}
-.hbox{background:#050810;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:1rem;font-family:var(--mono);font-size:.9rem;color:var(--gold);word-break:break-all;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.6rem 0 1.5rem}
-.cbtn{background:var(--elev);border:1px solid var(--b);color:var(--t);padding:.45rem .85rem;border-radius:6px;cursor:pointer}
-input{width:100%;padding:.85rem 1rem;background:var(--elev);border:1px solid var(--b);border-radius:10px;color:#fff;font-family:var(--mono);margin:.4rem 0 1.2rem}
-.res{padding:1rem 1.25rem;border-radius:10px;font-family:var(--mono);font-weight:600;display:none;word-break:break-all;margin-bottom:1.5rem}
-.ok{background:rgba(16,185,129,.14);border:1px solid var(--em);color:#a7f3d0}
-.err{background:rgba(239,68,68,.14);border:1px solid #ef4444;color:#fecaca}
-@media(max-width:640px){.panel{padding:1.6rem 1.2rem}h1{font-size:1.8rem}}</style>
+body{margin:0;background:var(--bg);color:var(--platinum);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.shell{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+header{border-bottom:1px solid var(--line);background:rgba(11,13,18,.92);position:sticky;top:0;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:.12em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.65rem}
+.logo span{display:inline-block;width:9px;height:9px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+.menu{display:flex;gap:1.75rem;font-size:.9rem}
+.menu a{color:var(--muted);text-decoration:none;font-weight:500}
+.menu a:hover,.menu a.active{color:#fff}
+.hero{padding:4rem 0 3rem;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:.3rem .8rem;border-radius:4px;margin-bottom:1.25rem}
+h1{font-size:2.65rem;line-height:1.15;margin:0 0 1rem;letter-spacing:-.025em;color:#fff}
+.sub{font-size:1.12rem;color:var(--muted);max-width:740px;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+.btn-p{background:#fff;color:#050608;font-weight:700;padding:.85rem 1.6rem;border-radius:6px;text-decoration:none;font-size:.95rem}
+.btn-p:hover{background:#e2e8f0}
+.btn-s{background:var(--card);color:#fff;border:1px solid var(--line);font-weight:600;padding:.85rem 1.5rem;border-radius:6px;text-decoration:none;font-size:.95rem}
+.btn-s:hover{border-color:var(--accent)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;padding:2.5rem 0;border-bottom:1px solid var(--line)}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.35rem}
+.kpi .num{font-family:var(--mono);font-size:1.55rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.kpi .lbl{font-size:.85rem;color:var(--muted)}
+.sec{padding:2.75rem 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:1.45rem;margin:0 0 1.5rem;color:#fff;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.5rem}
+.card h3{margin:0 0 .5rem;font-size:1.05rem;color:#fff}
+.card p{margin:0;font-size:.92rem;color:var(--muted)}
+.motto{background:var(--panel);border-left:3px solid var(--accent);padding:1.25rem 1.5rem;margin:2rem 0 0;font-size:1rem;color:#fff}
+.seal-box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.88rem;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:1rem;word-break:break-all;margin:.6rem 0 1.5rem}
+.copy{background:var(--card);border:1px solid var(--line);color:#fff;padding:.45rem .9rem;border-radius:4px;cursor:pointer;font-size:.8rem;white-space:nowrap}
+.copy:hover{border-color:var(--accent)}
+input{width:100%;padding:.85rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:#fff;font-family:var(--mono);font-size:.9rem;margin:.45rem 0 1.25rem}
+input:focus{outline:none;border-color:var(--accent)}
+.res{padding:1rem 1.25rem;border-radius:6px;font-family:var(--mono);font-size:.9rem;font-weight:600;display:none;word-break:break-all;margin-bottom:1.5rem}
+.res.ok{background:rgba(34,197,94,.12);border:1px solid var(--ok);color:#86efac}
+.res.err{background:rgba(239,68,68,.12);border:1px solid var(--err);color:#fca5a5}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.92rem}
+th,td{text-align:left;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+th{background:var(--card);color:#fff;font-weight:600}
+td.m{font-family:var(--mono);color:var(--accent)}
+footer{padding:2.25rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.88rem;color:var(--muted)}
+footer a{color:#fff;text-decoration:none}
+@media(max-width:640px){h1{font-size:1.95rem}.nav{height:auto;padding:1rem 0;flex-direction:column;align-items:flex-start;gap:.75rem}}</style>
 </head>
 <body>
-<header class="top">
-<a class="brand" href="./index.html"><span class="dot"></span>RHODIUM WORLD</a>
-<nav class="nav">
-<a href="./index.html">Übersicht</a>
-<a class="act" href="./verify.html">SHA-256 Verifikation</a>
-<a href="mailto:kontakt@rhodium-germany.de">Kontakt</a>
+<header><div class="shell nav">
+<a class="logo" href="./index.html"><span></span>RHODIUM WORLD</a>
+<nav class="menu">
+<a href="./index.html">Kunden-Portal</a>
+<a class="active" href="./verify.html">SHA-256 Verifikation</a>
+<a href="mailto:kontakt@rhodium-germany.de">Lizenz &amp; Kontakt</a>
 </nav>
-</header>
-<main class="wrap"><section class="panel">
-<div class="pill">Kryptografischer Nachweis · Lokal im Browser</div>
+</div></header>
+
+<main class="shell">
+<section class="hero">
+<div class="tag">Client-Side WebCrypto · Kein Server-Upload</div>
 <h1>Öffentliche SHA-256 Verifikation</h1>
-<p class="lead">Prüfen Sie hier eigenständig und ohne Server-Upload, ob eine Datei oder ein Prüfprotokoll zu 100 % bit-identisch (<strong>P = 0</strong>) mit dem Referenz-Siegel übereinstimmt.</p>
+<p class="sub">Prüfen Sie hier selbstständig und lokal in Ihrem Browser, ob eine übergebene Datei oder ein Prüfprotokoll zu 100 % bit-identisch (<strong>P = 0</strong>) mit dem Referenz-Siegel übereinstimmt.</p>
+
 <label>Offizielles Referenz-Siegel (SHA-256):</label>
-<div class="hbox"><span id="ref">F40B37BC07AEC7AA6FE68E14FA47BFBBD41B7CC8C36FDF810558D8535CD09396</span><button class="cbtn" type="button" id="cp">Kopieren</button></div>
-<label for="fi">1. Datei direkt im Browser prüfen (WebCrypto SHA-256):</label>
+<div class="seal-box"><span id="ref">F40B37BC07AEC7AA6FE68E14FA47BFBBD41B7CC8C36FDF810558D8535CD09396</span><button class="copy" type="button" id="cp">Siegel kopieren</button></div>
+
+<label for="fi">1. Datei direkt im Browser prüfen (SHA-256):</label>
 <input type="file" id="fi">
-<label for="hi">2. Oder berechneten SHA-256-Hash einfügen:</label>
+
+<label for="hi">2. Oder berechneten SHA-256-Hash zum Abgleich einfügen:</label>
 <input type="text" id="hi" placeholder="64-stelligen SHA-256-Hash einfügen...">
+
 <div class="res" id="rb"></div>
-<div class="grid">
-<div class="card"><div class="val">103.193</div><div class="lbl">Dateien Massenlauf (0 Fehler)</div></div>
-<div class="card"><div class="val">43,313 ms</div><div class="lbl">1.806 Elemente (0 Abweichungen)</div></div>
-<div class="card"><div class="val">10.000</div><div class="lbl">Trigger in 1,006 s (0 Abweichungen)</div></div>
-<div class="card"><div class="val">21.504 B</div><div class="lbl">MiniSEED-Telemetrie (0 Fehler)</div></div>
-</div>
-<footer class="foot">
-<div><a href="./index.html">← Zurück zur Übersicht</a></div>
+</section>
+
+<footer>
+<div><a href="./index.html">← Zurück zum Kunden-Portal</a></div>
 <div>Kontakt: <a href="mailto:kontakt@rhodium-germany.de">kontakt@rhodium-germany.de</a></div>
 </footer>
-</section></main>
+</main>
+
 <script>
 const ref=document.getElementById('ref').textContent.trim().toUpperCase(),rb=document.getElementById('rb'),hi=document.getElementById('hi'),cp=document.getElementById('cp');
-cp.onclick=async()=>{await navigator.clipboard.writeText(ref);cp.textContent='Kopiert ✓';setTimeout(()=>cp.textContent='Kopieren',2000)};
+cp.onclick=async()=>{await navigator.clipboard.writeText(ref);cp.textContent='Kopiert ✓';setTimeout(()=>cp.textContent='Siegel kopieren',2000)};
 function ev(v){const c=v.trim().toUpperCase();if(!c){rb.style.display='none';return}rb.style.display='block';if(c===ref){rb.className='res ok';rb.textContent='P = 0 BESTÄTIGT (100 % BIT-IDENTISCH): '+c}else{rb.className='res err';rb.textContent='ABWEICHUNG ERKANNT (P ≠ 0): '+c}}
 document.getElementById('fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;const d=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());const h=Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();hi.value=h;ev(h)};
 hi.oninput=e=>ev(e.target.value);
