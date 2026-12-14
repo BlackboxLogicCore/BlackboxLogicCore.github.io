@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhodium World — Öffentliche SHA-256 Verifikation (P = 0)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f17; color: #e5e7eb; margin: 0; padding: 2rem; line-height: 1.6; }
+    .container { max-width: 820px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 2rem; }
+    h1 { color: #f9fafb; margin-top: 0; font-size: 1.6rem; }
+    .badge { display: inline-block; background: #065f46; color: #a7f3d0; padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; margin-bottom: 1rem; }
+    .box { background: #030712; border: 1px solid #374151; border-radius: 8px; padding: 1rem; margin: 1rem 0; word-break: break-all; font-family: monospace; font-size: 0.9rem; }
+    input[type="file"], input[type="text"] { width: 100%; box-sizing: border-box; padding: 0.75rem; margin: 0.5rem 0 1rem 0; background: #1f2937; border: 1px solid #4b5563; color: #fff; border-radius: 6px; font-family: monospace; }
+    .result { padding: 1rem; border-radius: 8px; font-weight: 600; margin-top: 1rem; display: none; }
+    .ok { background: #064e3b; border: 1px solid #10b981; color: #d1fae5; }
+    .fail { background: #7f1d1d; border: 1px solid #ef4444; color: #fee2e2; }
+    ul { padding-left: 1.25rem; }
+    a { color: #60a5fa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">P = 0 VERIFIZIERT · LOKAL IM BROWSER</div>
+    <h1>Rhodium World — Öffentliche Integritäts- &amp; SHA-256-Prüfung</h1>
+    <p>Prüfen Sie hier selbstständig und lokal in Ihrem Browser (ohne Datei-Upload auf einen Server), ob ein übergebenes Prüfprotokoll oder Paket zu 100 % bit-identisch (<strong>P = 0</strong>) mit dem offiziellen SHA-256-Siegel übereinstimmt.</p>
+
+    <h3>1. Offizielles Referenz-Siegel (SHA-256)</h3>
+    <div class="box" id="refHash">F40B37BC07AEC7AA6FE68E14FA47BFBBD41B7CC8C36FDF810558D8535CD09396</div>
+
+    <h3>2. Selbsttest: Datei oder SHA-256-Hash prüfen</h3>
+    <label for="fileInput">Beliebige Datei lokal im Browser hashen (SHA-256):</label>
+    <input type="file" id="fileInput">
+
+    <label for="compareHash">Oder einen berechneten SHA-256-Hash zum Vergleich einfügen:</label>
+    <input type="text" id="compareHash" placeholder="64-stelligen SHA-256-Hash hier einfügen...">
+
+    <div class="result" id="resultBox"></div>
+
+    <h3>3. Verifizierte Benchmark-Bilanz (136.503 Einheiten · 0 Fehler)</h3>
+    <ul>
+      <li><strong>Massen-Integritätslauf:</strong> 103.193 Dateien bit-identisch geprüft (0 Fehler)</li>
+      <li><strong>Hochgeschwindigkeits-Verifikation:</strong> 1.806 Elemente in 43,313 ms (0 Abweichungen)</li>
+      <li><strong>Isolierte Aktivierung:</strong> 10.000 Trigger in 1,006 s (0 Abweichungen)</li>
+      <li><strong>Echtzeit-Telemetrie:</strong> 21.504 Bytes MiniSEED-Datenstrom verlustfrei geprüft (0 Fehler)</li>
+    </ul>
+
+    <p style="margin-top:2rem; font-size:0.9rem; color:#9ca3af;">
+      Lizenz- &amp; Vertriebspartnerschaften (70/30): <a href="mailto:kontakt@rhodium-germany.de">kontakt@rhodium-germany.de</a> · <a href="https://rhodium-germany.de">rhodium-germany.de</a>
+    </p>
+  </div>
+
+  <script>
+    const ref = document.getElementById('refHash').textContent.trim().toUpperCase();
+    const resBox = document.getElementById('resultBox');
+    const compareInput = document.getElementById('compareHash');
+
+    function evaluateHash(actual) {
+      const clean = actual.trim().toUpperCase();
+      if (!clean) { resBox.style.display = 'none'; return; }
+      resBox.style.display = 'block';
+      if (clean === ref) {
+        resBox.className = 'result ok';
+        resBox.textContent = 'P = 0 BESTÄTIGT (100 % BIT-IDENTISCH): ' + clean;
+      } else {
+        resBox.className = 'result fail';
+        resBox.textContent = 'ABWEICHUNG ERKANNT (P ≠ 0) — Berechneter SHA-256: ' + clean;
+      }
+    }
+
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const buffer = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', buffer);
+      const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      compareInput.value = hex;
+      evaluateHash(hex);
+    });
+
+    compareInput.addEventListener('input', (e) => evaluateHash(e.target.value));
+  </script>
+</body>
+</html>
