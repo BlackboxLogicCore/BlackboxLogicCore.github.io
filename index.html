@@ -3,47 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rhodium World — Deterministische Datenintegrität (P = 0)</title>
+  <title>Rhodium World — Wahrheit, Schutz &amp; Integrität (P = 0)</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f17; color: #e5e7eb; margin: 0; padding: 2rem; line-height: 1.6; }
-    .container { max-width: 820px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 2.5rem; }
-    h1 { color: #f9fafb; margin: 0 0 0.25rem 0; font-size: 2rem; }
-    .sub { color: #9ca3af; font-size: 0.95rem; margin-bottom: 1.5rem; }
-    .btn { display: inline-block; background: #10b981; color: #030712; font-weight: 700; text-decoration: none; padding: 0.85rem 1.5rem; border-radius: 8px; margin: 1rem 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-    .card { background: #030712; border: 1px solid #374151; border-radius: 8px; padding: 1rem; }
-    .card strong { display: block; color: #f9fafb; margin-bottom: 0.35rem; }
-    a { color: #60a5fa; }
+    :root {
+      --bg: #070b14;
+      --card: #0f1626;
+      --border: #1e293b;
+      --gold: #d4af37;
+      --emerald: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #111c33 0%, var(--bg) 70%);
+      color: var(--text);
+      margin: 0;
+      padding: 2.5rem 1.25rem;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+    .quote {
+      border-left: 3px solid var(--gold);
+      padding: 0.75rem 1.25rem;
+      background: rgba(212, 175, 55, 0.06);
+      border-radius: 0 8px 8px 0;
+      margin: 1.75rem 0;
+      font-style: italic;
+      color: #f8fafc;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    .box {
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+    .box h3 {
+      margin: 0 0 0.5rem 0;
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+    .box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .actions {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--emerald);
+      color: #03150e;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.9rem 1.6rem;
+      border-radius: 10px;
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    a { color: #7dd3fc; text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Rhodium World</h1>
-    <div class="sub">Deterministische Datenintegrität (P = 0) · Fünffach-Prüfung · Autarke Ausfallsicherheit</div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">P = 0 · Unverfälschbare Wahrheit · Schutz für die Zukunft</div>
+      <h1>Rhodium World</h1>
+      <p class="lead">
+        Gebaut aus einer einfachen Überzeugung: Wahrheit darf nicht manipulierbar sein.
+        Wenn Menschen, Systeme und Generationen zusammenstehen, braucht es ein Fundament,
+        auf das man sich zu 100 % verlassen kann – ohne Abweichung, ohne Hintertüren und ohne fremde Kontrolle.
+      </p>
 
-    <p>Schlüsselfertige, in sich geschlossene Prüfpakete für bit-identische Integrität (<strong>P = 0</strong>) und kryptografische SHA-256-Siegelung – vollständig unabhängig von externen Clouds oder Drittanbietern.</p>
-
-    <a class="btn" href="./verify.html">Jetzt selbst im Browser prüfen (SHA-256 Verifikation) →</a>
-
-    <div class="grid">
-      <div class="card">
-        <strong>Fünffach-Prüfung (P = 0)</strong>
-        1,1-Byte-Freigabe, bit-identischer Abgleich, SHA-256-Siegelung, Doppel-Gegenprüfung und strikte Opt-In-Freigabe.
+      <div class="quote">
+        „Rhodium World behauptet nicht, Rhodium World testet – mit Null-Abweichung (P = 0)
+        und unverfälschbaren kryptografischen Beweisen.“
       </div>
-      <div class="card">
-        <strong>Krisen-Ausfallsicherheit</strong>
-        100 % autarker Lokalbetrieb ohne zentrale Serverfarmen – voll einsatzfähig auch bei Netzausfall.
+
+      <div class="grid">
+        <div class="box">
+          <h3>Kompromisslose Integrität (P = 0)</h3>
+          <p>Jede Information wird auf bit-identische Echtheit geprüft. Null Toleranz für Manipulation, Verlust oder stille Veränderung.</p>
+        </div>
+        <div class="box">
+          <h3>Fünffach-Schutz &amp; Krisenfestigkeit</h3>
+          <p>Autarke Sicherheit, die auch dann standhält, wenn äußere Netze ausfallen – unabhängig von fremden Konzernen oder Clouds.</p>
+        </div>
+        <div class="box">
+          <h3>136.503 Geprüfte Beweise</h3>
+          <p>Nachgewiesene Präzision über 136.503 verifizierte Einheiten mit exakt 0 Fehlern – schwarz auf weiß dokumentiert.</p>
+        </div>
       </div>
-      <div class="card">
-        <strong>136.503 Verifizierte Einheiten</strong>
-        Nachgewiesene Benchmarks über Massenläufe, Hochgeschwindigkeits-Prüfungen und Echtzeit-Telemetrie bei 0 Fehlern.
+
+      <div class="actions">
+        <a class="btn-primary" href="./verify.html">Live-Beweis selbst im Browser prüfen →</a>
+      </div>
+
+      <div class="footer">
+        <div><strong>Kai Kuhnert</strong> · Gründer &amp; Entwickler · Dortmund</div>
+        <div>Kontakt: <a href="mailto:kontakt@rhodium-germany.de">kontakt@rhodium-germany.de</a></div>
       </div>
     </div>
-
-    <p style="margin-top:2rem; font-size:0.95rem; color:#9ca3af;">
-      <strong>Lizenz- &amp; Vertriebspartnerschaften (70 / 30):</strong><br>
-      Kai Kuhnert · Rhodium World · E-Mail: <a href="mailto:kontakt@rhodium-germany.de">kontakt@rhodium-germany.de</a>
-    </p>
   </div>
 </body>
 </html>
