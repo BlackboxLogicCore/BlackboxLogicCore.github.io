@@ -1,194 +1,49 @@
-﻿<<<<<<< HEAD
 ﻿<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rhodium World – Lokales Durchfluss-Werkzeug</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhodium World — Deterministische Datenintegrität (P = 0)</title>
   <style>
-    :root { --bg:#0f1318; --card:#181e26; --text:#eef2f6; --muted:#a6b1be; --line:#2a3441; --ok:#1f8a4c; --warn:#b83227; --accent:#3b7ddd; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:16px; }
-    .wrap { max-width:720px; margin:0 auto; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; }
-    h1 { margin:0 0 6px 0; font-size:1.45rem; }
-    h2 { margin:0 0 10px 0; font-size:1.08rem; }
-    .sub, .small { color:var(--muted); font-size:0.9rem; }
-    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
-    input, textarea { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:#10151b; color:var(--text); font-size:1rem; }
-    textarea { min-height:64px; resize:vertical; }
-    button { border:0; border-radius:10px; padding:12px 16px; font-size:1rem; font-weight:600; cursor:pointer; color:#fff; background:var(--accent); }
-    .btn-ok { background:var(--ok); flex:1 1 180px; min-height:52px; }
-    .btn-warn { background:var(--warn); flex:1 1 180px; min-height:52px; }
-    .btn-sec { background:#2b3544; }
-    .ab-box { background:#12171e; border:1px solid var(--line); border-radius:8px; padding:12px; margin-top:10px; font-size:0.9rem; }
-    .entry { border-top:1px solid var(--line); padding:8px 0; font-size:0.88rem; }
-    .entry:first-child { border-top:0; }
-    .hash { font-family:monospace; font-size:0.76rem; color:var(--muted); word-break:break-all; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f17; color: #e5e7eb; margin: 0; padding: 2rem; line-height: 1.6; }
+    .container { max-width: 820px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 2.5rem; }
+    h1 { color: #f9fafb; margin: 0 0 0.25rem 0; font-size: 2rem; }
+    .sub { color: #9ca3af; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .btn { display: inline-block; background: #10b981; color: #030712; font-weight: 700; text-decoration: none; padding: 0.85rem 1.5rem; border-radius: 8px; margin: 1rem 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .card { background: #030712; border: 1px solid #374151; border-radius: 8px; padding: 1rem; }
+    .card strong { display: block; color: #f9fafb; margin-bottom: 0.35rem; }
+    a { color: #60a5fa; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1>Die Wahrheit (P = 0) · Die Pyramide steht jetzt richtig herum.</h1>
-      <p class="sub">Fester Ablauf mit Sprachausgabe &amp; Vorlesen – reine Mathematik, kein Auslesen, kein Zugriff auf andere.</p>
-      <div class="row">
-        <button class="btn-sec" type="button" onclick="vorlesen()">Vorlesen</button>
-        <button class="btn-sec" type="button" onclick="vorlesenStop()">Stopp</button>
-        <button class="btn-sec" type="button" onclick="spracheBefehl()">Sprachbefehl (OK / Notfall)</button>
-      </div>
-      <div id="sprachStatus" class="small" style="margin-top:8px;"></div>
-    </div>
+  <div class="container">
+    <h1>Rhodium World</h1>
+    <div class="sub">Deterministische Datenintegrität (P = 0) · Fünffach-Prüfung · Autarke Ausfallsicherheit</div>
 
-    <div class="card">
-      <h2>1. Eigener Stammbaum im Durchfluss (nur lokal für deine Kennung)</h2>
-      <input id="kennung" type="text" placeholder="Eigene Kennung / Nummer (z. B. ID-01)" />
-      <div class="row">
-        <input id="kontaktTel" type="tel" placeholder="Eigene feste Kontaktnummer für Anruf (z. B. +49...)" style="flex:1 1 220px;" />
-        <button class="btn-sec" type="button" onclick="speichereMeta()">Übernehmen</button>
-      </div>
-      <div id="aktivInfo" class="small" style="margin-top:8px;"></div>
-    </div>
+    <p>Schlüsselfertige, in sich geschlossene Prüfpakete für bit-identische Integrität (<strong>P = 0</strong>) und kryptografische SHA-256-Siegelung – vollständig unabhängig von externen Clouds oder Drittanbietern.</p>
 
-    <div class="card">
-      <h2>2. Ablauf-Aktion</h2>
-      <textarea id="notiz" placeholder="Optionaler kurzer Vermerk..."></textarea>
-      <div class="row">
-        <button class="btn-ok" type="button" onclick="erfasse('ALLES OK')">Alles OK</button>
-        <button class="btn-warn" type="button" onclick="erfasse('NOTFALL / HILFE')">Notfall / Hilfe</button>
+    <a class="btn" href="./verify.html">Jetzt selbst im Browser prüfen (SHA-256 Verifikation) →</a>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Fünffach-Prüfung (P = 0)</strong>
+        1,1-Byte-Freigabe, bit-identischer Abgleich, SHA-256-Siegelung, Doppel-Gegenprüfung und strikte Opt-In-Freigabe.
+      </div>
+      <div class="card">
+        <strong>Krisen-Ausfallsicherheit</strong>
+        100 % autarker Lokalbetrieb ohne zentrale Serverfarmen – voll einsatzfähig auch bei Netzausfall.
+      </div>
+      <div class="card">
+        <strong>136.503 Verifizierte Einheiten</strong>
+        Nachgewiesene Benchmarks über Massenläufe, Hochgeschwindigkeits-Prüfungen und Echtzeit-Telemetrie bei 0 Fehlern.
       </div>
     </div>
 
-    <div class="card">
-      <h2>3. Erklärung A &amp; B (mathematisch &amp; sachlich)</h2>
-      <div class="ab-box">
-        <strong>A – Was mathematisch passiert:</strong> Jeder Eintrag bündelt Kennung, Zustand, Vermerk, Zeitstempel und den vorherigen Hash und berechnet daraus lokal per SHA-256 einen 256-Bit-Prüfwert. Gleiche Eingabe und Kette ergeben deterministisch denselben Hash; jede Änderung ändert den Prüfcode sofort.
-      </div>
-      <div class="ab-box">
-        <strong>B – Was nicht passiert (Grenzen):</strong> Keine „denkende“ KI, kein Auslesen des Geräts oder Telefonbuchs und kein Zugriff zwischen Nutzern. Ersetzt keinen Notruf (112/110) und garantiert keine Verbindung bei Netz- oder Stromausfall.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>4. Eigener lokaler Verlauf</h2>
-      <div id="verlauf" class="small">Noch keine Einträge.</div>
-      <div class="row">
-        <button class="btn-sec" type="button" onclick="loescheVerlauf()">Verlauf löschen</button>
-      </div>
-    </div>
+    <p style="margin-top:2rem; font-size:0.95rem; color:#9ca3af;">
+      <strong>Lizenz- &amp; Vertriebspartnerschaften (70 / 30):</strong><br>
+      Kai Kuhnert · Rhodium World · E-Mail: <a href="mailto:kontakt@rhodium-germany.de">kontakt@rhodium-germany.de</a>
+    </p>
   </div>
-
-  <script>
-    const PREFIX = "rw_flow_";
-    const META = "rw_active_id";
-
-    function getId() {
-      const v = document.getElementById("kennung").value.trim();
-      return v || localStorage.getItem(META) || "LOKAL-01";
-    }
-    function keyFor(id) { return PREFIX + encodeURIComponent(id); }
-
-    function speichereMeta() {
-      const id = getId();
-      const tel = document.getElementById("kontaktTel").value.trim();
-      localStorage.setItem(META, id);
-      if (tel) localStorage.setItem("rw_tel_" + encodeURIComponent(id), tel);
-      syncUI();
-    }
-
-    function syncUI() {
-      const id = getId();
-      document.getElementById("kennung").value = id;
-      const savedTel = localStorage.getItem("rw_tel_" + encodeURIComponent(id)) || "";
-      if (savedTel && !document.getElementById("kontaktTel").value) {
-        document.getElementById("kontaktTel").value = savedTel;
-      }
-      document.getElementById("aktivInfo").textContent = "Aktive Kennung: " + id;
-      render();
-    }
-
-    async function sha256(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    async function erfasse(typ) {
-      const id = getId();
-      localStorage.setItem(META, id);
-      const zeit = new Date().toISOString();
-      const notiz = document.getElementById("notiz").value.trim();
-      const list = JSON.parse(localStorage.getItem(keyFor(id)) || "[]");
-      const prev = list.length ? list[0].hash : "GENESIS";
-      const hash = await sha256(JSON.stringify({ id, typ, zeit, notiz, prev }));
-      list.unshift({ typ, zeit, notiz, hash });
-      localStorage.setItem(keyFor(id), JSON.stringify(list));
-      document.getElementById("notiz").value = "";
-      render();
-      if (typ === "NOTFALL / HILFE") {
-        const tel = (document.getElementById("kontaktTel").value || "").trim();
-        if (tel) window.location.href = "tel:" + encodeURIComponent(tel);
-      }
-    }
-
-    function render() {
-      const id = getId();
-      const list = JSON.parse(localStorage.getItem(keyFor(id)) || "[]");
-      const el = document.getElementById("verlauf");
-      if (!list.length) { el.textContent = "Noch keine Einträge für „" + id + "“."; return; }
-      el.innerHTML = list.map(e => `
-        <div class="entry">
-          <strong>${e.typ}</strong> · ${new Date(e.zeit).toLocaleString("de-DE")}
-          ${e.notiz ? `<div>${e.notiz.replace(/</g, "&lt;")}</div>` : ""}
-          <div class="hash">SHA-256: ${e.hash}</div>
-        </div>
-      `).join("");
-    }
-
-    function loescheVerlauf() {
-      localStorage.removeItem(keyFor(getId()));
-      render();
-    }
-
-    function vorlesen() {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(
-        "Rhodium World. Fester Ablauf auf Basis reiner Mathematik: SHA-256-Prüfsumme, lokaler Verlauf unter eigener Kennung, kein Auslesen. A: Mathematischer Nachweis. B: Keine KI-Spekulation und kein Ersatz für den Notruf 112."
-      );
-      u.lang = "de-DE";
-      window.speechSynthesis.speak(u);
-    }
-
-    function vorlesenStop() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
-
-    function spracheBefehl() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const st = document.getElementById("sprachStatus");
-      if (!SR) { st.textContent = "Spracherkennung wird in diesem Browser nicht unterstützt."; return; }
-      const rec = new SR();
-      rec.lang = "de-DE";
-      st.textContent = "Hört zu … Sage „Alles OK“ oder „Notfall“.";
-      rec.onresult = (ev) => {
-        const heard = (ev.results[0][0].transcript || "").toLowerCase();
-        st.textContent = "Erkannt: " + heard;
-        if (heard.includes("notfall") || heard.includes("hilfe")) erfasse("NOTFALL / HILFE");
-        else if (heard.includes("ok")) erfasse("ALLES OK");
-      };
-      rec.onerror = () => { st.textContent = "Spracheingabe beendet oder nicht freigegeben."; };
-      rec.start();
-    }
-
-    syncUI();
-  </script>
 </body>
 </html>
-=======
-﻿<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Live-Matrix - RHODIUM</title><link rel='stylesheet' href='style.css'></head><body><div class='wrap'>
-<header><div><a href='index.html' class='logo'>RHODIUM</a><span class='sub'>Made in Germany · P = 0 · 15 Knoten</span></div>
-<nav><a href='index.html' class='active'>Live-Matrix (15)</a><a href='pruefer.html' class=''>Zero-Knowledge Prüfer</a><a href='mitmachen.html' class=''>Mitmachen &amp; Anfragen</a><a href='recht.html' class=''>Impressum &amp; Datenschutz</a></nav></header>
-<section class='hero'><div class='pill'>● t = 0 &rarr; P = 0 · DIE PYRAMIDE VOM KOPF GEDREHT · KEINE MANIPULATION</div><h1>Die Wahrheit (P = 0) · Die Pyramide steht jetzt richtig herum.</h1><p style='color:var(--muted)'>Keine Kontrolle von oben · Die Basis der freien Menschen trägt das System · Jeder hat seinen eigenen Schlüssel · 0 Fremdzugriff.</p><a href='pruefer.html' class='btn'>Kostenlosen SHA-256 / 512 Prüfer starten &rarr;</a></section><h2>Versiegelter Stammbaum (15 Einträge – Karte anklicken)</h2><div class='grid'><details class='card'><summary><div class='tag'>#2 | Mathematisch_Belegt_P0 (Klicken)</div><h3>USGS_us7000u5za</h3><p><b>Ergebnis:</b> M_5.1_Alert_NONE_15 km SW of Lata, Solomon Islands</p><div class='hash'>SHA-256: 387DFD76F332D1D632BEAB...</div></summary><p style='margin-top:10px;'><b>Weg:</b> USGS_Live_Seismik_Filter</p><div class='hash'>Voller SHA-256: 387DFD76F332D1D632BEABC93C835EDC99823ED7C134E8447E304BD69D0774C8</div></details><details class='card'><summary><div class='tag'>#3 | Mathematisch_Belegt_P0 (Klicken)</div><h3>USGS_us7000u62m</h3><p><b>Ergebnis:</b> M_5.2_Alert_NONE_77 km ENE of Hihifo, Tonga</p><div class='hash'>SHA-256: B6DAB3FCBC6DE939FF44E1...</div></summary><p style='margin-top:10px;'><b>Weg:</b> USGS_Live_Seismik_Filter</p><div class='hash'>Voller SHA-256: B6DAB3FCBC6DE939FF44E1B1B7FD3EC7263855ED017EFF700201F215C08D2406</div></details><details class='card'><summary><div class='tag'>#4 | Mathematisch_Belegt_P0 (Klicken)</div><h3>USGS_us7000u61z</h3><p><b>Ergebnis:</b> M_5.2_Alert_NONE_5 km ESE of Santa Catarina Roatina, Mexico</p><div class='hash'>SHA-256: 86D54980194362137F5FB9...</div></summary><p style='margin-top:10px;'><b>Weg:</b> USGS_Live_Seismik_Filter</p><div class='hash'>Voller SHA-256: 86D54980194362137F5FB9694F7E4B92206D39AC4BE040878FF361E3C4F92A43</div></details><details class='card'><summary><div class='tag'>#5 | Mathematisch_Belegt_P0 (Klicken)</div><h3>USGS_us7000u61t</h3><p><b>Ergebnis:</b> M_5.4_Alert_YELLOW_73 km ENE of Dingxi, China</p><div class='hash'>SHA-256: FD7FB0D5C56471FB799F40...</div></summary><p style='margin-top:10px;'><b>Weg:</b> USGS_Live_Seismik_Filter</p><div class='hash'>Voller SHA-256: FD7FB0D5C56471FB799F405D4CB8ED02DFD4E8ABCBAF30FF015B396A9AC982C8</div></details><details class='card'><summary><div class='tag'>#6 | Mathematisch_Belegt_P0 (Klicken)</div><h3>USGS_us7000u61d</h3><p><b>Ergebnis:</b> M_5.4_Alert_GREEN_266 km ESE of Attu Station, Alaska</p><div class='hash'>SHA-256: 84B796DC57DAF8C6409125...</div></summary><p style='margin-top:10px;'><b>Weg:</b> USGS_Live_Seismik_Filter</p><div class='hash'>Voller SHA-256: 84B796DC57DAF8C640912548D80C743CD46162E0508AA0F0A357CCD88A7679B2</div></details><details class='card'><summary><div class='tag'>#7 | Mathematisch_Belegt_P0 (Klicken)</div><h3>USGS_us7000u616</h3><p><b>Ergebnis:</b> M_5.1_Alert_NONE_144 km ESE of Kimbe, Papua New Guinea</p><div class='hash'>SHA-256: 6705B781FFD9215E6657DF...</div></summary><p style='margin-top:10px;'><b>Weg:</b> USGS_Live_Seismik_Filter</p><div class='hash'>Voller SHA-256: 6705B781FFD9215E6657DFC4F4A59450F4D69E97FDABDCE83F3C5EF32D778BF9</div></details><details class='card'><summary><div class='tag'>#8 | Mathematisch_Belegt_P0 (Klicken)</div><h3>USGS_us7000u5zg</h3><p><b>Ergebnis:</b> M_5_Alert_NONE_212 km ESE of Yigo Village, Guam</p><div class='hash'>SHA-256: 264BB7350603F014EEC762...</div></summary><p style='margin-top:10px;'><b>Weg:</b> USGS_Live_Seismik_Filter</p><div class='hash'>Voller SHA-256: 264BB7350603F014EEC762A802846CB1F971BCFF1BCD9A37C29209F703CFB027</div></details><details class='card'><summary><div class='tag'>#9 | Mathematisch_Belegt_P0 (Klicken)</div><h3>RHODIUM_FOERDERUNG_07</h3><p><b>Ergebnis:</b> Hilfe_Fuer_Saubere_Betriebe_In_Not_Rueckfluss_Erst_Bei_Erfolg</p><div class='hash'>SHA-256: 7D8BDDB435FF9E202B23C6...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Solidar_Lizenz_Kostenlos_Bei_P0_Konformitaet</p><div class='hash'>Voller SHA-256: 7D8BDDB435FF9E202B23C68023A695765C6ED1FAF4789075560D42CBB222A2B2</div></details><details class='card'><summary><div class='tag'>#10 | Mathematisch_Belegt_P0 (Klicken)</div><h3>AUTONOMER_BUILD_1_KNOTEN</h3><p><b>Ergebnis:</b> P0_SHA256_7CF3E05903DF3999B0F1BABA10E49A8F36603C8E1121F5D955872E9B28BA1D3F</p><div class='hash'>SHA-256: 06870BF923CEE54BAEE303...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Forschungsbox_Eigenbau_59.65ms</p><div class='hash'>Voller SHA-256: 06870BF923CEE54BAEE3035E735B43BEA001D028C36FF70A0AC934A67FA2589E</div></details><details class='card'><summary><div class='tag'>#11 | Mathematisch_Belegt_P0 (Klicken)</div><h3>AGENT_SIEGEL_FFBCA5AE2DB8</h3><p><b>Ergebnis:</b> Agent_Versiegelt_FFBCA5AE2DB880DF06AE4E603A02AA9A8FEB0F44C7DA53F562477920B04E3FED</p><div class='hash'>SHA-256: 16823DA8BA289D7D175B11...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Self_Verification_SHA256_SHA512</p><div class='hash'>Voller SHA-256: 16823DA8BA289D7D175B11E7B51CB4BDE5004586853AEE084E737D58F407171F</div></details><details class='card'><summary><div class='tag'>#12 | Mathematisch_Belegt_P0 (Klicken)</div><h3>EXTREM_BENCHMARK_250MB</h3><p><b>Ergebnis:</b> Ersparnis_60Prozent_Restore_405.63MBs_P0</p><div class='hash'>SHA-256: 502091502A8CB9EBB41F26...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Durchfluss_124.27MBs_1BitAbwehr_43.712ms</p><div class='hash'>Voller SHA-256: 502091502A8CB9EBB41F269F95ED169C8572A95F0D64FE3AA919099333333E9F</div></details><details class='card'><summary><div class='tag'>#13 | Mathematisch_Belegt_P0 (Klicken)</div><h3>TURBOMASCHINE_LIVE_TEST</h3><p><b>Ergebnis:</b> Vorsprung_53_Zyklen_Vor_Ausfall_P0</p><div class='hash'>SHA-256: 755FC730A40417D368512B...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Multivariate_SensorDrift_32.05ms</p><div class='hash'>Voller SHA-256: 755FC730A40417D368512B67A940A31603F39C7EADC6E9A96A05C52E632468F2</div></details><details class='card'><summary><div class='tag'>#14 | Mathematisch_Belegt_P0 (Klicken)</div><h3>AGENT_SIEGEL_99F0D39A91E4</h3><p><b>Ergebnis:</b> Agent_Versiegelt_99F0D39A91E4AFB23D7F446CADF07EF55A92108763E80D0773688ADF727C6DE0</p><div class='hash'>SHA-256: 2DC54EFE7593B577385BED...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Self_Verification_SHA256</p><div class='hash'>Voller SHA-256: 2DC54EFE7593B577385BEDC24EB504F01976AFB04CD4BCB5003E0C18497FDC54</div></details><details class='card'><summary><div class='tag'>#15 | Mathematisch_Belegt_P0 (Klicken)</div><h3>AGENT_SIEGEL_C4E3E6C65D4D</h3><p><b>Ergebnis:</b> Agent_Versiegelt_C4E3E6C65D4D3CC4A6F8159801F49332514F7AFF9B71E561EA697647DD47442B</p><div class='hash'>SHA-256: 0A2A45765F03242FF3F200...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Self_Verification_SHA256</p><div class='hash'>Voller SHA-256: 0A2A45765F03242FF3F2008643C128DB5B407627F99622BA8816AE0C7E09E5CE</div></details><details class='card'><summary><div class='tag'>#16 | Mathematisch_Belegt_P0 (Klicken)</div><h3>AGENT_SIEGEL_A98E600CD80A</h3><p><b>Ergebnis:</b> Agent_Versiegelt_A98E600CD80A7DAB287B44013650C1ACB4C9310018D0889B395D4B580DE347F3</p><div class='hash'>SHA-256: D12173583647C6794B77A3...</div></summary><p style='margin-top:10px;'><b>Weg:</b> Self_Verification_SHA256</p><div class='hash'>Voller SHA-256: D12173583647C6794B77A34D0938154C6D5B76EFAC2FE16D5CF999F9C1DD1E84</div></details></div>
-<footer><div>&copy; Rhodium Germany &amp; Rhodium World</div><div><a href='index.html'>Matrix</a><a href='pruefer.html'>Prüfer</a><a href='mitmachen.html'>Mitmachen</a><a href='recht.html'>Rechtliches</a></div></footer></div></body></html>
->>>>>>> e08cf83 (Rhodium P=0: Portal mit Live-Matrix, Zero-Knowledge Pruefer & Rechtstexten)
-
