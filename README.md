@@ -22,5 +22,6 @@ Basis sind **9 schreibgesch&uuml;tzte, SHA-256-versiegelte Kern-Module** (u. a. 
 * Roh-Nachweise und technische Pr&uuml;fbelege werden ausschlie&szlig;lich nach kurzer **Vertraulichkeitsvereinbarung (NDA)** bereitgestellt.
 
 ## Kontakt
+* **Webseite:** https://rhodium-germany.de
 * **Kurz-&Uuml;bersicht:** https://rhodium-crystal-portal.pages.dev
 * **E-Mail:** info@rhodium-germany.tech
